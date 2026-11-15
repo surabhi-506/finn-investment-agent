@@ -1,0 +1,3 @@
+{"name": "FINN", "short_name": "FINN", "start_url": "/", "display": "standalone",
+ "background_color": "#F2F4F1", "theme_color": "#0E4F41",
+ "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}]}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+.venv/
+data/cache/
+data/llm_ledger.jsonl
+# data/snapshot.json is committed on purpose: the deployed app serves it.

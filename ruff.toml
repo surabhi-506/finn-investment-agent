@@ -1,0 +1,5 @@
+line-length = 130
+[lint]
+select = ["E", "F", "W", "B"]
+# B905: series from different statements can differ in length; zip to the shorter is intended.
+ignore = ["E501", "E731", "E702", "B905"]

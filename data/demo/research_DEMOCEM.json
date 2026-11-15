@@ -1,0 +1,626 @@
+{
+ "workspace": {
+  "symbol": "DEMOCEM",
+  "name": "Kaveri Cement Ltd",
+  "basis": "consolidated",
+  "financial": false,
+  "source": {
+   "label": "Illustrative financials, consolidated",
+   "url": null
+  },
+  "market": {
+   "Market Cap": 11628.0,
+   "Current Price": 612.0,
+   "Stock P/E": 19.4
+  },
+  "snapshot": [
+   {
+    "label": "Revenue",
+    "value": 10180.0,
+    "unit": "cr",
+    "period": "TTM",
+    "kind": "reported"
+   },
+   {
+    "label": "Operating profit margin",
+    "value": 15.7,
+    "unit": "%",
+    "period": "TTM",
+    "kind": "calculated"
+   },
+   {
+    "label": "Net profit",
+    "value": 536.0,
+    "unit": "cr",
+    "period": "TTM",
+    "kind": "reported"
+   },
+   {
+    "label": "ROCE",
+    "value": 12.0,
+    "unit": "%",
+    "period": "Mar 2026",
+    "kind": "reported"
+   },
+   {
+    "label": "Debt to equity",
+    "value": 0.51,
+    "unit": "x",
+    "period": "Mar 2026",
+    "kind": "calculated"
+   },
+   {
+    "label": "Cash conversion",
+    "value": 73.0,
+    "unit": "%",
+    "period": "5y cumulative",
+    "kind": "calculated"
+   }
+  ],
+  "trajectory": {
+   "years": [
+    "Mar 2019",
+    "Mar 2020",
+    "Mar 2021",
+    "Mar 2022",
+    "Mar 2023",
+    "Mar 2024",
+    "Mar 2025",
+    "Mar 2026"
+   ],
+   "sales": [
+    5010.0,
+    5230.0,
+    5080.0,
+    6240.0,
+    7350.0,
+    8120.0,
+    8890.0,
+    9760.0
+   ],
+   "op_profit": [
+    852.0,
+    1046.0,
+    1118.0,
+    1123.0,
+    1102.0,
+    1299.0,
+    1511.0,
+    1562.0
+   ],
+   "opm": [
+    17.0,
+    20.0,
+    22.0,
+    18.0,
+    15.0,
+    16.0,
+    17.0,
+    16.0
+   ],
+   "net_profit": [
+    316.0,
+    450.0,
+    517.0,
+    460.0,
+    361.0,
+    446.0,
+    548.0,
+    526.0
+   ],
+   "cagr": {
+    "sales_3y": 9.9,
+    "sales_5y": 14.0,
+    "profit_3y": 13.4,
+    "profit_5y": 0.3
+   },
+   "op_label": "Operating profit",
+   "reading": [
+    "Over five years revenue compounded at 14.0% and net profit at 0.3%, profit slower than sales.",
+    "Growth has slowed: 9.9% a year over the last three.",
+    "Operating profit margin has expanded 1.0 points in three years, to 16.0%."
+   ]
+  },
+  "balance": {
+   "years": [
+    "Mar 2021",
+    "Mar 2022",
+    "Mar 2023",
+    "Mar 2024",
+    "Mar 2025",
+    "Mar 2026"
+   ],
+   "borrowings": [
+    1620.0,
+    1980.0,
+    2650.0,
+    3180.0,
+    3560.0,
+    3900.0
+   ],
+   "net_worth": [
+    4750.0,
+    5230.0,
+    5680.0,
+    6200.0,
+    6840.0,
+    7590.0
+   ],
+   "debt_equity": [
+    0.34,
+    0.38,
+    0.47,
+    0.51,
+    0.52,
+    0.51
+   ],
+   "financial": false,
+   "working_capital": {
+    "debtor_days": [
+     31.0,
+     33.0,
+     35.0,
+     37.0,
+     39.0,
+     41.0
+    ],
+    "inventory_days": [
+     57.0,
+     59.0,
+     60.0,
+     61.0,
+     62.0,
+     63.0
+    ],
+    "payable_days": [
+     70.0,
+     69.0,
+     68.0,
+     67.0,
+     67.0,
+     66.0
+    ],
+    "cash_cycle": [
+     18.0,
+     23.0,
+     27.0,
+     31.0,
+     34.0,
+     38.0
+    ]
+   },
+   "wc_years": [
+    "Mar 2021",
+    "Mar 2022",
+    "Mar 2023",
+    "Mar 2024",
+    "Mar 2025",
+    "Mar 2026"
+   ],
+   "reading": [
+    "Debt to equity is 0.51x, rising from 0.34x.",
+    "The cash conversion cycle has lengthened by 20 days to 38."
+   ]
+  },
+  "cash": {
+   "years": [
+    "Mar 2021",
+    "Mar 2022",
+    "Mar 2023",
+    "Mar 2024",
+    "Mar 2025",
+    "Mar 2026"
+   ],
+   "cfo": [
+    569.0,
+    414.0,
+    282.0,
+    321.0,
+    362.0,
+    326.0
+   ],
+   "pat": [
+    517.0,
+    460.0,
+    361.0,
+    446.0,
+    548.0,
+    526.0
+   ],
+   "conversion": [
+    110.0,
+    90.0,
+    78.0,
+    72.0,
+    66.0,
+    62.0
+   ],
+   "cumulative": {
+    "cfo": 1705,
+    "pat": 2341,
+    "years": 5,
+    "ratio": 73.0
+   },
+   "financial": false,
+   "reading": [
+    "Over 5 years, operating cash flow was 73% of net profit. Cash conversion is adequate, not strong."
+   ]
+  },
+  "quarters": {
+   "cols": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "sales": [
+    2200.0,
+    2540.0,
+    2250.0,
+    2290.0,
+    2410.0,
+    2760.0,
+    2480.0,
+    2530.0
+   ],
+   "op_profit": [
+    378.0,
+    442.0,
+    396.0,
+    401.0,
+    405.0,
+    447.0,
+    382.0,
+    369.0
+   ],
+   "opm": [
+    17.2,
+    17.4,
+    17.6,
+    17.5,
+    16.8,
+    16.2,
+    15.4,
+    14.6
+   ],
+   "pbt": [
+    187.0,
+    233.0,
+    197.0,
+    196.0,
+    191.0,
+    214.0,
+    160.0,
+    143.0
+   ],
+   "net_profit": [
+    140.0,
+    175.0,
+    148.0,
+    147.0,
+    143.0,
+    160.0,
+    120.0,
+    107.0
+   ]
+  },
+  "documents": {
+   "annual_reports": [
+    {
+     "label": "Financial Year 2026",
+     "year": 2026,
+     "url": null
+    },
+    {
+     "label": "Financial Year 2025",
+     "year": 2025,
+     "url": null
+    },
+    {
+     "label": "Financial Year 2024",
+     "year": 2024,
+     "url": null
+    }
+   ],
+   "transcripts": [
+    {
+     "label": "Nov 2026",
+     "url": null
+    },
+    {
+     "label": "Aug 2026",
+     "url": null
+    },
+    {
+     "label": "May 2026",
+     "url": null
+    },
+    {
+     "label": "Feb 2026",
+     "url": null
+    },
+    {
+     "label": "Nov 2025",
+     "url": null
+    }
+   ]
+  },
+  "llm": true
+ },
+ "ledger": {
+  "available": true,
+  "items": [
+   {
+    "id": "S1",
+    "call": "Nov 2025",
+    "url": null,
+    "page": 6,
+    "quote": "We are confident that revenue for the full year will cross nine thousand five hundred crores.",
+    "speaker": "Managing Director",
+    "metric": "revenue",
+    "target": "FY26 revenue above Rs 9,500 crore",
+    "period": "FY26",
+    "kind": "guidance",
+    "verdict": "delivered",
+    "outcome": "FY26 revenue was Rs 9,760 crore, up 9.8% from Rs 8,890 crore.",
+    "later": []
+   },
+   {
+    "id": "S2",
+    "call": "Nov 2025",
+    "url": null,
+    "page": 9,
+    "quote": "EBITDA margin should be back at eighteen percent by the fourth quarter as fuel costs ease.",
+    "speaker": "Chief Financial Officer",
+    "metric": "margin",
+    "target": "Operating margin back to 18% by Q4 FY26",
+    "period": "Q4 FY26",
+    "kind": "guidance",
+    "verdict": "missed",
+    "outcome": "Operating margin for the March 2026 quarter was 16.2%, down from 17.5% when the statement was made.",
+    "later": []
+   },
+   {
+    "id": "S3",
+    "call": "Feb 2026",
+    "url": null,
+    "page": 4,
+    "quote": "Line 3 at Kalaburagi will be commissioned by the end of March, within the capex of twelve hundred crores.",
+    "speaker": "Managing Director",
+    "metric": "capacity",
+    "target": "Line 3 commissioned by March 2026, capex Rs 1,200 crore",
+    "period": "Q4 FY26",
+    "kind": "guidance",
+    "verdict": "partly",
+    "outcome": "On the August 2026 call management moved commissioning to December 2026 and capex to Rs 1,340 crore.",
+    "later": [
+     {
+      "call": "Aug 2026",
+      "page": 5,
+      "url": null,
+      "text": "On Line 3, the revised schedule is commissioning by December. The overall outlay will be about thirteen hundred and forty crores on account of the changes to the preheater."
+     }
+    ]
+   },
+   {
+    "id": "S4",
+    "call": "May 2026",
+    "url": null,
+    "page": 7,
+    "quote": "For FY27 we are guiding for volume growth of ten to twelve percent.",
+    "speaker": "Managing Director",
+    "metric": "volume",
+    "target": "FY27 volume growth of 10 to 12%",
+    "period": "FY27",
+    "kind": "guidance",
+    "verdict": "too_early",
+    "outcome": "FY27 is not complete. First-half revenue is up 10.4% on the same half last year.",
+    "later": []
+   },
+   {
+    "id": "S5",
+    "call": "Aug 2026",
+    "url": null,
+    "page": 8,
+    "quote": "Margins have bottomed out in the first quarter and you will see a sequential improvement in Q2.",
+    "speaker": "Chief Financial Officer",
+    "metric": "margin",
+    "target": "Operating margin to improve in Q2 FY27 over Q1",
+    "period": "Q2 FY27",
+    "kind": "guidance",
+    "verdict": "missed",
+    "outcome": "Operating margin fell to 14.6% in the September 2026 quarter from 15.4% in June 2026.",
+    "later": []
+   },
+   {
+    "id": "S6",
+    "call": "Aug 2026",
+    "url": null,
+    "page": 11,
+    "quote": "We have taken a price increase of fifteen rupees a bag across the southern markets in July.",
+    "speaker": "Head of Marketing",
+    "metric": "other",
+    "target": "Price increase of Rs 15 a bag in southern markets",
+    "period": "Q2 FY27",
+    "kind": "guidance",
+    "verdict": "not_measurable",
+    "outcome": "Realisation per bag is not in the reported financials supplied. A disclosed realisation figure would confirm it.",
+    "later": []
+   },
+   {
+    "id": "S7",
+    "call": "Nov 2026",
+    "url": null,
+    "page": 5,
+    "quote": "Net debt will peak this year and we expect to bring it down from FY28 as Line 3 starts generating cash.",
+    "speaker": "Chief Financial Officer",
+    "metric": "other",
+    "target": "Net debt to peak in FY27 and fall from FY28",
+    "period": "FY28",
+    "kind": "guidance",
+    "verdict": "too_early",
+    "outcome": "Borrowings stood at Rs 3,900 crore at March 2026, up from Rs 3,560 crore. The stated period has not begun.",
+    "later": []
+   }
+  ],
+  "score": {
+   "assessable": 4,
+   "kept": 1.5,
+   "delivered": 1,
+   "partly": 1,
+   "missed": 2,
+   "open": 2,
+   "pct": 38
+  },
+  "dropped_ungrounded": 1,
+  "calls_used": [
+   "Nov 2026",
+   "Aug 2026",
+   "May 2026",
+   "Feb 2026",
+   "Nov 2025"
+  ],
+  "financials": {
+   "label": "Illustrative financials, consolidated",
+   "url": null
+  }
+ },
+ "business": {
+  "available": true,
+  "summary": "Makes and sells grey cement and clinker in southern and western India from four integrated plants, with a smaller ready-mix concrete business.",
+  "segments": [
+   {
+    "name": "Cement",
+    "detail": "Trade and institutional sales across five states",
+    "share": "91%"
+   },
+   {
+    "name": "Ready-mix concrete",
+    "detail": "Thirty-eight plants in six cities",
+    "share": "9%"
+   }
+  ],
+  "cites": [
+   {
+    "id": "E3",
+    "doc": "Annual report 2026",
+    "page": 42,
+    "url": null,
+    "quote": "Cement accounted for 91% of consolidated revenue, with ready-mix concrete contributing the balance.",
+    "text": ""
+   }
+  ]
+ },
+ "case": {
+  "available": true,
+  "bull": [
+   {
+    "point": "Revenue targets are being met: FY26 crossed the guided level and first-half FY27 is on pace.",
+    "evidence": [
+     {
+      "id": "S1",
+      "kind": "statement",
+      "text": "FY26 revenue above Rs 9,500 crore",
+      "quote": "We are confident that revenue for the full year will cross nine thousand five hundred crores.",
+      "call": "Nov 2025",
+      "page": 6,
+      "url": null,
+      "verdict": "delivered",
+      "outcome": "FY26 revenue was Rs 9,760 crore, up 9.8% from Rs 8,890 crore."
+     },
+     {
+      "id": "S4",
+      "kind": "statement",
+      "text": "FY27 volume growth of 10 to 12%",
+      "quote": "For FY27 we are guiding for volume growth of ten to twelve percent.",
+      "call": "May 2026",
+      "page": 7,
+      "url": null,
+      "verdict": "too_early",
+      "outcome": "FY27 is not complete. First-half revenue is up 10.4% on the same half last year."
+     }
+    ]
+   },
+   {
+    "point": "Line 3 adds capacity from December, which supports the volume guidance.",
+    "evidence": [
+     {
+      "id": "S3",
+      "kind": "statement",
+      "text": "Line 3 commissioned by March 2026, capex Rs 1,200 crore",
+      "quote": "Line 3 at Kalaburagi will be commissioned by the end of March, within the capex of twelve hundred crores.",
+      "call": "Feb 2026",
+      "page": 4,
+      "url": null,
+      "verdict": "partly",
+      "outcome": "On the August 2026 call management moved commissioning to December 2026 and capex to Rs 1,340 crore."
+     }
+    ]
+   }
+  ],
+  "bear": [
+   {
+    "point": "Management has called a margin recovery twice and missed both times.",
+    "evidence": [
+     {
+      "id": "S2",
+      "kind": "statement",
+      "text": "Operating margin back to 18% by Q4 FY26",
+      "quote": "EBITDA margin should be back at eighteen percent by the fourth quarter as fuel costs ease.",
+      "call": "Nov 2025",
+      "page": 9,
+      "url": null,
+      "verdict": "missed",
+      "outcome": "Operating margin for the March 2026 quarter was 16.2%, down from 17.5% when the statement was made."
+     },
+     {
+      "id": "S5",
+      "kind": "statement",
+      "text": "Operating margin to improve in Q2 FY27 over Q1",
+      "quote": "Margins have bottomed out in the first quarter and you will see a sequential improvement in Q2.",
+      "call": "Aug 2026",
+      "page": 8,
+      "url": null,
+      "verdict": "missed",
+      "outcome": "Operating margin fell to 14.6% in the September 2026 quarter from 15.4% in June 2026."
+     }
+    ]
+   },
+   {
+    "point": "Less of each rupee of profit is arriving as cash while debt keeps rising.",
+    "evidence": [
+     {
+      "id": "F6",
+      "kind": "fact",
+      "text": "Over 5 years, operating cash flow was 73% of net profit. Cash conversion is adequate, not strong."
+     },
+     {
+      "id": "F4",
+      "kind": "fact",
+      "text": "Debt to equity is 0.51x, rising from 0.34x."
+     }
+    ]
+   },
+   {
+    "point": "Line 3 is nine months late and 12% over budget.",
+    "evidence": [
+     {
+      "id": "S3",
+      "kind": "statement",
+      "text": "Line 3 commissioned by March 2026, capex Rs 1,200 crore",
+      "quote": "Line 3 at Kalaburagi will be commissioned by the end of March, within the capex of twelve hundred crores.",
+      "call": "Feb 2026",
+      "page": 4,
+      "url": null,
+      "verdict": "partly",
+      "outcome": "On the August 2026 call management moved commissioning to December 2026 and capex to Rs 1,340 crore."
+     }
+    ]
+   }
+  ]
+ }
+}
