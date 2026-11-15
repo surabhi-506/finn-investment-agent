@@ -43,7 +43,7 @@ def world(monkeypatch, tmp_path):
     monkeypatch.setattr(config, "LEDGER", tmp_path / "ledger.jsonl")
     monkeypatch.setattr(config, "GEMINI_KEY", "test-key")
     monkeypatch.setattr(config, "PORTFOLIO", [{"symbol": "DEMOCEM", "name": "Kaveri Cement", "sector": "Cement", "bse": "599901"}])
-    html = (FIX / "screener_demo.html").read_text()
+    html = (FIX / "screener_demo.html").read_text(encoding="utf-8")
     ts = int((TODAY - timedelta(days=40)).timestamp())
     chart = {"chart": {"result": [{"timestamp": [ts + 86400 * i for i in range(40)],
                                    "indicators": {"quote": [{"close": [100 + i for i in range(40)], "volume": [1000] * 39 + [5000]}]}}]}}

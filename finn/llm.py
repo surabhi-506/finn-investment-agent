@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import json
 import re
+import sys
 import time
 from datetime import datetime
 import requests
@@ -16,6 +17,11 @@ from . import config, util
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 _resolved: dict[str, str] = {}
+TIMEOUT = 120
+
+
+def _note(msg: str) -> None:
+    print(f"  [model] {msg}", file=sys.stderr, flush=True)
 
 
 class LLMUnavailable(RuntimeError):
@@ -30,7 +36,7 @@ def _headers() -> dict:
     return {"x-goog-api-key": config.GEMINI_KEY, "Content-Type": "application/json"}
 
 
-def _discover(tier: str) -> str | None:
+def _discover(tier: str, exclude: str = "") -> str | None:
     """If the configured model name is gone, pick the newest flash-lite (bulk) or flash (reason)."""
     try:
         r = requests.get(f"{API}/models", headers=_headers(), params={"pageSize": 200}, timeout=20)
@@ -41,7 +47,7 @@ def _discover(tier: str) -> str | None:
     def ok(n: str) -> bool:
         if not re.match(r"gemini-[\d.]+-flash", n) or re.search(r"tts|image|live|audio|exp", n):
             return False
-        return ("lite" in n) == (tier == "bulk")
+        return n != exclude and ("lite" in n) == (tier == "bulk")
     picks = sorted((n for n in names if ok(n)),
                    key=lambda n: (float(re.search(r"gemini-([\d.]+)", n).group(1)), "preview" not in n))
     return picks[-1] if picks else None
@@ -56,7 +62,7 @@ def _log(tier: str, model: str, purpose: str, usage: dict, cached: bool) -> None
            "purpose": purpose, "cached": cached,
            "in": usage.get("promptTokenCount", 0), "out": usage.get("candidatesTokenCount", 0)}
     config.LEDGER.parent.mkdir(parents=True, exist_ok=True)
-    with config.LEDGER.open("a") as f:
+    with config.LEDGER.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec) + "\n")
 
 
@@ -97,28 +103,39 @@ def ask_json(prompt: str, *, tier: str = "bulk", purpose: str = "", system: str 
         model = _model(tier)
         try:
             r = requests.post(f"{API}/models/{model}:generateContent", headers=_headers(),
-                              json=body, timeout=180)
+                              json=body, timeout=TIMEOUT)
+        except requests.Timeout:
+            last = f"{model} did not answer within {TIMEOUT}s"
+            _note(f"{last}, retrying")
+            continue
         except requests.RequestException as e:
             last = str(e)
             time.sleep(3)
             continue
-        if r.status_code == 404 and tier not in _resolved:
-            found = _discover(tier)
+        # Model retired, or not on this key's free tier: switch to one that is, once per tier.
+        no_quota = r.status_code == 429 and re.search(r"limit:\s*0\b|free_tier", r.text)
+        if (r.status_code == 404 or no_quota) and tier not in _resolved:
+            found = _discover(tier, exclude=model)
             if found:
+                _note(f"{model} is not available to this key ({r.status_code}); switching to {found}")
                 _resolved[tier] = found
                 continue
+        if no_quota:
+            raise LLMUnavailable(f"{model} has no free-tier quota for this key. Set FINN_MODEL_{tier.upper()} in .env")
         if r.status_code in (429, 500, 503):
-            last = f"{r.status_code}"
-            time.sleep(6 * (attempt + 1))
+            last = f"{r.status_code} from {model}"
+            wait = 6 * (attempt + 1)
+            _note(f"{last}, waiting {wait}s")
+            time.sleep(wait)
             continue
         if r.status_code != 200:
-            raise LLMUnavailable(f"Gemini {r.status_code}: {r.text[:200]}")
+            raise LLMUnavailable(f"Gemini {r.status_code} from {model}: {r.text[:200]}")
         j = r.json()
         try:
             text = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
             data = parse_json(text)
         except Exception as e:  # noqa: BLE001
-            last = f"unparseable response: {e}"
+            last = f"unparseable response from {model}: {e}"
             continue
         usage = j.get("usageMetadata", {})
         util.cache_put("llm", ck, {"model": model, "usage": usage, "data": data})
@@ -133,7 +150,7 @@ def usage_summary() -> dict:
            "reason": {"calls": 0, "in": 0, "out": 0}, "cost_usd": None}
     if not config.LEDGER.exists():
         return out
-    for line in config.LEDGER.read_text().splitlines():
+    for line in config.LEDGER.read_text(encoding="utf-8").splitlines():
         try:
             r = json.loads(line)
         except json.JSONDecodeError:

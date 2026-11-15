@@ -158,7 +158,7 @@ def test_expected_quarter(filed, label):
 
 
 def _company():
-    c = screener.parse_company((FIX / "screener_demo.html").read_text(), "https://www.screener.in/company/DEMOCEM/consolidated/")
+    c = screener.parse_company((FIX / "screener_demo.html").read_text(encoding="utf-8"), "https://www.screener.in/company/DEMOCEM/consolidated/")
     c["symbol"] = "DEMOCEM"
     return c
 

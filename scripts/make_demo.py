@@ -250,7 +250,7 @@ def filings() -> list[dict]:
 
 def demo_research() -> dict:
     html = screener_html()
-    (ROOT / "tests" / "fixtures" / "screener_demo.html").write_text(html)
+    (ROOT / "tests" / "fixtures" / "screener_demo.html").write_text(html, encoding="utf-8")
     comp = screener.parse_company(html, "https://www.screener.in/company/DEMOCEM/consolidated/")
     comp["symbol"] = "DEMOCEM"
     real = screener.company
@@ -329,8 +329,8 @@ def main() -> None:
                           for s, n, sec, fin, _ in COMPANIES],
             "prices": px, "filings": sorted(filings(), key=lambda f: f["dt"], reverse=True),
             "research_suggestions": ["DEMOCEM"], "status": None}
-    (out / "snapshot.json").write_text(json.dumps(snap, indent=1))
-    (out / "research_DEMOCEM.json").write_text(json.dumps(demo_research(), indent=1))
+    (out / "snapshot.json").write_text(json.dumps(snap, indent=1), encoding="utf-8")
+    (out / "research_DEMOCEM.json").write_text(json.dumps(demo_research(), indent=1), encoding="utf-8")
     print(f"demo: {len(snap['filings'])} filings, {len(px)} price series")
 
 

@@ -54,13 +54,13 @@ def cache_get(ns: str, k: str, ttl: float | None = None):
     if ttl is not None and time.time() - p.stat().st_mtime > ttl:
         return None
     try:
-        return json.loads(p.read_text())
+        return json.loads(p.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001 - a corrupt cache entry is just a miss
         return None
 
 
 def cache_put(ns: str, k: str, value) -> None:
-    cache_path(ns, k).write_text(json.dumps(value, ensure_ascii=False))
+    cache_path(ns, k).write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
 
 
 def to_num(s) -> float | None:

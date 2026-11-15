@@ -19,13 +19,13 @@ def snapshot() -> dict:
     path = config.SNAPSHOT if config.SNAPSHOT.exists() else config.DEMO_DIR / "snapshot.json"
     m = path.stat().st_mtime
     if _snap_cache["mtime"] != (str(path), m):
-        _snap_cache.update(mtime=(str(path), m), data=json.loads(path.read_text()))
+        _snap_cache.update(mtime=(str(path), m), data=json.loads(path.read_text(encoding="utf-8")))
     return _snap_cache["data"]
 
 
 def demo_research(symbol: str) -> dict | None:
     p = config.DEMO_DIR / f"research_{symbol.upper()}.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def _settings(price: float, vol: float, lookback: int) -> dict:

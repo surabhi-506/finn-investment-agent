@@ -101,7 +101,7 @@ def main() -> int:
         print("\nEvery source failed, so no snapshot was written. Run `python -m finn.doctor`.")
         return 1
     config.SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
-    config.SNAPSHOT.write_text(json.dumps(snap, ensure_ascii=False))
+    config.SNAPSHOT.write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
     print(f"\nWrote {config.SNAPSHOT}: {len(snap['filings'])} filings, "
           f"prices for {len(snap['prices'])}/{len(config.PORTFOLIO)} companies, "
           f"market data to {snap['market_date']}.")
