@@ -3,7 +3,7 @@
 **Less noise. Better decisions.** A mobile-first investment agent for someone who follows 15 to 20
 listed Indian companies and does not have time to read every filing.
 
-Built for the ENAM AI Engineer Build Challenge (2027).
+
 
 | Briefing | Watch | Promise Ledger |
 |---|---|---|
